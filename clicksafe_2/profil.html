@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClickSafe</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="profile">
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="./index.html" class="brand">
+      <img src="./assets/logo.PNG" alt="ClickSafe logó">
+      <span>ClickSafe</span>
+    </a>
+    <nav class="nav-links">
+      <a href="./index.html" class="nav-link" data-page-link="home">Főoldal</a>
+      <a href="./quiz.html" class="nav-link" data-page-link="quiz">Quiz</a>
+      <a href="./profil.html" class="nav-link" data-page-link="profile">Profil</a>
+      <div class="nav-link-group">
+        <a href="./tudastar.html#tarsas" class="nav-link" data-page-link="tudastar">Tudástár</a>
+        <button type="button" class="nav-arrow-button" data-tudastar-toggle aria-label="Fejezetek megnyitása">
+          <span class="nav-arrow"></span>
+        </button>
+        <div class="nav-dropdown" data-kb-dropdown-links></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-section">
+    <div class="container">
+      <div class="profile-layout">
+        <div class="profile-avatar" aria-hidden="true"></div>
+        <div class="form-card">
+          <div class="form-row">
+            <label class="form-label" for="username">Felhasználó név</label>
+            <input class="input" id="username" type="text">
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="email">Email cím</label>
+            <input class="input" id="email" type="email">
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="lastname">Vezetéknév</label>
+            <input class="input" id="lastname" type="text">
+          </div>
+          <div class="form-row">
+            <label class="form-label" for="firstname">Keresztnév</label>
+            <input class="input" id="firstname" type="text">
+          </div>
+          <div class="balance">
+            <span>Egyenleged:</span>
+            <strong>10 000 zed</strong>
+          </div>
+          <div class="form-row" style="margin-top:26px; align-items:start;">
+            <label class="form-label" for="notes">Jegyzetek</label>
+            <textarea class="input textarea" id="notes" placeholder="Ide lehet írni..."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:68px;">
+        <h1 class="section-title" style="font-size:clamp(2rem, 3vw, 3.1rem);">Jelvényeid</h1>
+        <div class="badge-box">
+          <div class="badge-list">
+            <div class="badge"></div>
+            <div class="badge"></div>
+            <div class="badge"></div>
+            <div class="badge"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="./script.js"></script>
+</body>
+</html>

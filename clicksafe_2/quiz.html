@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClickSafe</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="quiz">
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="./index.html" class="brand">
+      <img src="./assets/logo.PNG" alt="ClickSafe logó">
+      <span>ClickSafe</span>
+    </a>
+    <nav class="nav-links">
+      <a href="./index.html" class="nav-link" data-page-link="home">Főoldal</a>
+      <a href="./quiz.html" class="nav-link" data-page-link="quiz">Quiz</a>
+      <!--<a href="./profil.html" class="nav-link" data-page-link="profile">Profil</a>-->
+      <div class="nav-link-group">
+        <a href="./tudastar.html#tarsas" class="nav-link" data-page-link="tudastar">Tudástár</a>
+        <button type="button" class="nav-arrow-button" data-tudastar-toggle aria-label="Fejezetek megnyitása">
+          <span class="nav-arrow"></span>
+        </button>
+        <div class="nav-dropdown" data-kb-dropdown-links></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="quiz-layout">
+  <section class="page-section">
+    <div class="container" data-character-root>
+      <div class="character-section">
+        <div class="character-copy">
+            <h2>Válassz karaktert</h2>
+          <p><strong>Név:</strong> <span data-character-name></span></p>
+          <div class="character-meta">
+            <span><strong>Kor:</strong> <span data-character-age></span></span>
+            <span><strong>Kedvenc szín:</strong> <span data-character-color></span></span>
+          </div>
+          <p data-character-description></p>
+        </div>
+        <div class="slider-shell">
+          <button class="arrow-button" type="button" data-char-prev>
+            <img src="./assets/line_6.PNG" alt="Előző">
+          </button>
+          <div class="character-card-wrapper">
+            <div class="character-card">
+              <img data-character-image src="./assets/picture_5.PNG" alt="Karakter">
+            </div>
+          </div>
+          <button class="arrow-button" type="button" data-char-next>
+            <img src="./assets/line_5.PNG" alt="Következő">
+          </button>
+        </div>
+      </div>
+      <div style="margin-top:72px;">
+        <h1 class="page-title">Kezdődjön a játék</h1>
+        <div class="story-grid" data-story-grid></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="./script.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClickSafe</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+
+<body data-page="tudastar">
+
+<header class="site-header">
+  <div class="container navbar">
+    <a href="./index.html" class="brand">
+      <img src="./assets/logo.PNG" alt="ClickSafe logó">
+      <span>ClickSafe</span>
+    </a>
+    <nav class="nav-links">
+      <a href="./index.html" class="nav-link" data-page-link="home">Főoldal</a>
+      <a href="./quiz.html" class="nav-link" data-page-link="quiz">Quiz</a>
+      <!--<a href="./profil.html" class="nav-link" data-page-link="profile">Profil</a>-->
+      <div class="nav-link-group">
+        <a href="./tudastar.html#tarsas" class="nav-link" data-page-link="tudastar">Tudástár</a>
+        <button type="button" class="nav-arrow-button" data-tudastar-toggle aria-label="Fejezetek megnyitása">
+          <span class="nav-arrow"></span>
+        </button>
+        <div class="nav-dropdown" data-kb-dropdown-links></div>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="kb-page">
+  <section class="page-section" style="padding-top:32px;">
+    <div class="container kb-layout">
+      <div>
+        <div class="kb-header">
+          <button class="kb-nav-btn" data-kb-prev aria-label="Előző fejezet">
+            <img src="./assets/line_6.PNG" alt="">
+          </button>
+          <h1 class="kb-title" data-kb-title></h1>
+          <button class="kb-nav-btn" data-kb-next aria-label="Következő fejezet">
+            <img src="./assets/line_5.PNG" alt="">
+          </button>
+        </div>
+        <p class="kb-intro" data-kb-intro></p>
+        <div class="kb-content" data-kb-content></div>
+      </div>
+
+      <aside class="kb-sidebar">
+        <div class="kb-sidebar-top">
+          <h2 class="kb-sidebar-title" data-kb-sidebar-title>Tudástár</h2>
+          <button class="sidebar-toggle" type="button" data-kb-sidebar-toggle aria-label="Fejezetek megnyitása">
+            <span></span>
+          </button>
+        </div>
+        <ul class="chapter-list" data-kb-chapter-list></ul>
+        <ul class="section-list" data-kb-section-list></ul>
+      </aside>
+    </div>
+  </section>
+</main>
+<script src="./script.js"></script>
+</body>
+</html>

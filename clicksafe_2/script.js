@@ -1,3 +1,4 @@
+import { characters, questions } from "./data.js";
 const tudastarData = [
   {
     "id": "tarsas",
@@ -415,16 +416,7 @@ const tudastarData = [
   }
 ];
 
-const characters = [
-  {
-    name: "Zsuzsi néni",
-    age: 76,
-    color: "zöld",
-    image: "./assets/picture_5.PNG",
-    altImage: "./assets/picture_6.PNG",
-    description: "Imád kertészkedni és horgolni, de amint a modern világ kütyüiről van szó, sokszor még bizonytalan."
-  }
-];
+
 
 const storyCards = [
   "Napsütéses nap",
@@ -434,6 +426,15 @@ const storyCards = [
   "Békés délután",
   "Banki látogatás"
 ];
+
+let selectedCharacterIndex = 0;
+
+let quizState = {
+  questions: [],
+  currentIndex: 0,
+  phase: "main", // main | sub
+  currentSub: null
+};
 
 function setActiveNav() {
   const page = document.body.dataset.page;
@@ -473,14 +474,18 @@ function initNavDropdown() {
 }
 
 function updateCharacterDisplay(index, root) {
+  selectedCharacterIndex = index;
+
   const data = characters[index];
+
   root.querySelectorAll('[data-character-name]').forEach(el => el.textContent = data.name);
   root.querySelectorAll('[data-character-age]').forEach(el => el.textContent = data.age);
   root.querySelectorAll('[data-character-color]').forEach(el => el.textContent = data.color);
   root.querySelectorAll('[data-character-description]').forEach(el => el.textContent = data.description);
+
   root.querySelectorAll('[data-character-image]').forEach(el => {
-    el.src = data.image;
-    el.alt = data.name;
+	el.src = data.image;
+	el.alt = data.name;
   });
 }
 
@@ -513,6 +518,84 @@ function initStoryGrid() {
     </article>
   `).join('');
 }
+
+// =========================
+// QUIZ LOGIKA
+// =========================
+
+function renderQuestion() {
+  if (quizState.currentIndex >= quizState.questions.length) {
+    renderFinish();
+    return;
+  }
+
+  if (quizState.phase === "sub") {
+    const q = quizState.currentSub;
+
+    quizContainer.innerHTML = `<h3>${q.question}</h3>`;
+
+    q.options.forEach(opt => {
+      const btn = document.createElement("button");
+      btn.textContent = opt.text;
+
+      // EZ A LÉNYEG
+      btn.classList.add("button");
+
+      btn.onclick = () => {
+        if (opt.correct) {
+          quizState.phase = "main";
+          quizState.currentSub = null;
+          quizState.currentIndex++;
+          renderQuestion();
+        } else {
+          alert("Rossz válasz!");
+        }
+      };
+
+      quizContainer.appendChild(btn);
+    });
+
+    return;
+  }
+
+  const q = quizState.questions[quizState.currentIndex];
+
+  quizContainer.innerHTML = `<h3>${q.question}</h3>`;
+
+  q.options.forEach(opt => {
+    const btn = document.createElement("button");
+    btn.textContent = opt.text;
+
+    // EZ IS KELL
+    btn.classList.add("button");
+
+    btn.onclick = () => {
+      quizState.phase = "sub";
+      quizState.currentSub = opt.next;
+      renderQuestion();
+    };
+
+    quizContainer.appendChild(btn);
+  });
+}
+
+function renderFinish() {
+  quizContainer.innerHTML = `
+    <h2>Gratulálok! 🎉</h2>
+    <button class="button" id="restart-btn">Újrakezdés</button>
+  `;
+
+  document.getElementById("restart-btn").onclick = () => {
+    quizState.currentIndex = 0;
+    quizState.phase = "main";
+    quizState.currentSub = null;
+    quizContainer.innerHTML = "";
+  };
+}
+
+
+
+let quizContainer;
 
 function renderTudastar() {
   const titleEl = document.querySelector('[data-kb-title]');
@@ -630,6 +713,8 @@ function renderTudastar() {
     scrollToPendingSection();
   }
 
+
+
   prevBtn?.addEventListener('click', () => {
     if (chapterIndex > 0) {
       chapterIndex -= 1;
@@ -663,4 +748,25 @@ document.addEventListener('DOMContentLoaded', () => {
   initCharacterSliders();
   initStoryGrid();
   renderTudastar();
+  const startBtn = document.getElementById("start-quiz-btn");
+	quizContainer = document.getElementById("quiz-container");
+
+	if (startBtn) {
+	  startBtn.addEventListener("click", () => {
+		//console.log("START CLICK"); // debug
+
+		const selectedCharacter = characters[selectedCharacterIndex];
+
+		quizState.questions = questions.filter(
+		  q => q.characterId === selectedCharacter.id
+		);
+		//console.log(quizState.questions);
+		quizState.currentIndex = 0;
+		quizState.phase = "main";
+		quizState.currentSub = null;
+
+		renderQuestion();
+	  });
+	}
+  
 });

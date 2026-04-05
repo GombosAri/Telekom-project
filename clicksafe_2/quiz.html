@@ -60,11 +60,16 @@
       </div>
       <div style="margin-top:72px;">
         <h1 class="page-title">Kezdődjön a játék</h1>
-        <div class="story-grid" data-story-grid></div>
+        <div style="margin-top:72px; text-align:center;">
+		  <button class="button" id="start-quiz-btn">Kvíz indítása</button>
+		</div>
+
+		<!-- ide fog renderelődni a quiz -->
+		<div id="quiz-container" style="margin-top:40px;"></div>
       </div>
     </div>
   </section>
 </main>
-<script src="./script.js"></script>
+<script type="module" src="./script.js"></script>
 </body>
 </html>

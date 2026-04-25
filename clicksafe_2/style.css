@@ -671,3 +671,9 @@ button, input, textarea { font: inherit; }
   .character-card { min-height: 330px; }
   .story-grid { grid-template-columns: 1fr; }
 }
+
+#quiz-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
